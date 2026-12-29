@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-label="Generic paint bottle">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f3f7e9" />
+      <stop offset="100%" stop-color="#dfeacd" />
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" fill="url(#bg)" />
+  <g transform="translate(220 120)">
+    <rect x="56" y="0" width="88" height="36" rx="8" fill="#708366" />
+    <rect x="40" y="32" width="120" height="58" rx="14" fill="#849976" />
+    <rect x="0" y="86" width="200" height="308" rx="30" fill="#fffefb" stroke="#708366" stroke-width="10" />
+    <rect x="20" y="180" width="160" height="84" rx="10" fill="#5f7f4f" />
+    <text x="100" y="232" text-anchor="middle" font-family="Arial, sans-serif" font-size="24" fill="#ffffff">PAINT</text>
+    <rect x="28" y="278" width="144" height="92" rx="10" fill="#edf3df" />
+    <circle cx="58" cy="324" r="10" fill="#9dbf54" />
+    <circle cx="100" cy="324" r="10" fill="#7f9bd3" />
+    <circle cx="142" cy="324" r="10" fill="#c58f5b" />
+  </g>
+</svg>

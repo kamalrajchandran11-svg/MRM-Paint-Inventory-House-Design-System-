@@ -1,0 +1,5 @@
+# Put your Gemini API key on the next line and save this file as:
+# App_Data/gemini_api_key.txt
+# Example format: AIza...
+
+PASTE_GEMINI_API_KEY_HERE

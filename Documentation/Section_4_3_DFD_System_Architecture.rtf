@@ -1,0 +1,98 @@
+{\rtf1\ansi\deff0
+{\fonttbl{\f0 Calibri;}}
+\fs24
+\b 4.3 DATA FLOW DIAGRAM (DFD)\b0\par
+\par
+A Data Flow Diagram shows how data moves between users, admin, system processes, and database. For this project, the DFD is written in simple levels.\par
+\par
+\b DFD Level 0 (Context Diagram)\b0\par
+At Level 0, the complete MRM Paint App is shown as one single process.\par
+\par
+\b External Entities:\b0\par
+1. User\par
+2. Admin\par
+3. Payment (UPI QR flow)\par
+4. Email Service\par
+\par
+\b Main Data Flows:\b0\par
+1. User sends registration/login details, order details, and custom color request to system.\par
+2. System sends product details, order status, and request updates to user.\par
+3. Admin sends product updates, approval/rejection actions, and order status updates to system.\par
+4. System sends reports, requests, and order lists to admin.\par
+5. System sends notification emails to users (OTP, approval, rejection, delivered status).\par
+\par
+\b DFD Level 1\b0\par
+At Level 1, the single process is divided into major modules.\par
+\par
+\b Processes:\b0\par
+1. User Management\par
+2. Product Management\par
+3. Cart and Order Processing\par
+4. House Customization and Custom Color Request\par
+5. Admin Approval and Status Management\par
+6. Report Generation\par
+\par
+\b Data Store:\b0\par
+MS SQL Server Database\par
+\par
+\b Flow Summary:\b0\par
+1. User Management handles registration, login, and profile session data.\par
+2. Product Management provides paint catalog details.\par
+3. Cart and Order Processing stores purchase data and payment status.\par
+4. House Customization module stores uploaded image and preferred colors.\par
+5. Admin module reviews custom requests and updates availability decision.\par
+6. Report module reads sales data and generates date-wise/month-wise output.\par
+\par
+\b DFD Level 2 (Custom Color Workflow - Detailed)\b0\par
+Level 2 gives detailed flow for custom color request and payment lock.\par
+\par
+1. User selects product and enters requested color in Add To Cart page.\par
+2. System checks whether color/design is already available in catalog.\par
+3. System stores request in custom request table with status: Pending Review.\par
+4. Admin views request and marks: Available or Not Available.\par
+5. If Not Available: system sends rejection email to user.\par
+6. If Available: system sends approval email with payment link.\par
+7. User completes payment from approved link.\par
+8. System stores final order and updates status: Paid - Hold / Hold.\par
+\par
+\b DFD Level 3 (Admin Decision and Final Order Update)\b0\par
+Level 3 explains the admin decision internals.\par
+\par
+1. Read custom request data (user, product, requested color, quantity, amount).\par
+2. Validate request state (must be pending, not already paid).\par
+3. Save admin decision (Available or Not Available).\par
+4. Write review timestamp and admin remark.\par
+5. Trigger email notification to user.\par
+6. On approved payment completion, insert final purchase record and move order to Hold.\par
+\par
+\par
+\b SYSTEM ARCHITECTURE\b0\par
+\par
+The project follows a simple 3-tier web architecture.\par
+\par
+\b 1. Presentation Layer (UI Layer)\b0\par
+1. ASP.NET Web Forms pages (.aspx) for user and admin interfaces.\par
+2. Examples: Product, Add To Cart, User View Order, Admin View Order, Reports.\par
+\par
+\b 2. Business Logic Layer\b0\par
+1. Code-behind files (.aspx.cs) handle validations, workflow rules, status transitions, and email triggers.\par
+2. App_Code contains shared classes and smart recommendation logic.\par
+\par
+\b 3. Data Layer\b0\par
+1. SQL Server database stores users, products, orders, requests, and admin login data.\par
+2. Key tables include user registration, product catalog, custom requests, purchase details, and admin credentials.\par
+\par
+\b Architecture Flow:\b0\par
+1. User/Admin action starts in UI page.\par
+2. Business logic validates and processes action.\par
+3. Data is stored/read from SQL Server.\par
+4. Response is returned to UI and optional email is sent.\par
+\par
+\b Benefits of this architecture:\b0\par
+1. Easy to manage and maintain.\par
+2. Clear separation of responsibilities.\par
+3. Suitable for future enhancement (AI recommendation, branch expansion, mobile app integration).\par
+\par
+\b Note:\b0\par
+If your college format asks only up to DFD Level 2, you can include Level 0, Level 1, Level 2 and keep Level 3 as optional appendix.\par
+}
